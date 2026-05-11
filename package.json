@@ -1,0 +1,23 @@
+{
+  "name": "gateforge",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build-css": "postcss style.css -o output.css",
+    "watch-css": "chokidar \"style.css\" \"*.php\" \"views/**/*.php\" \"core/**/*.php\" -c \"npm run build-css\"",
+    "dev": "npm run watch-css",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.2.2",
+    "autoprefixer": "^10.4.27",
+    "chokidar-cli": "^3.0.0",
+    "postcss": "^8.5.9",
+    "postcss-cli": "^11.0.1",
+    "tailwindcss": "^4.2.2"
+  }
+}

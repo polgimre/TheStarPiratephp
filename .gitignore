@@ -1,0 +1,51 @@
+# =========================
+# 🔐 Environment / Secrets
+# =========================
+.env
+.env.*
+config.php
+core/config.php
+
+# Ha külön példafájl van, azt NE ignoráld:
+# config.example.php maradjon verziózott!
+
+# =========================
+# 📦 Composer
+# =========================
+vendor/
+composer.lock
+
+# (Ha alkalmazás jellegű projekt és fix verzió kell, akkor a composer.lock maradhat!)
+
+# =========================
+# 📁 Uploads / user content
+# =========================
+public/uploads/
+uploads/
+
+# =========================
+# 🗄 Logs / storage
+# =========================
+storage/
+logs/
+*.log
+
+# =========================
+# 🧠 IDE / Editor
+# =========================
+.vscode/
+.idea/
+*.code-workspace
+
+# =========================
+# 💻 OS
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# 🧪 Cache / Temp
+# =========================
+.cache/
+tmp/
+*.tmp
