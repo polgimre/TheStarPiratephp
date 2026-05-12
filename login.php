@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($user && password_verify($password, $user['password_hash'])) {
         $_SESSION['user_id'] = (int)$user['id'];
-        header('Location: admin.php');
+        header('Location: game/index.php');
         exit;
     } else {
         $error = 'Hibás email vagy jelszó.';

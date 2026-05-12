@@ -55,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $hash = password_hash($pass1, PASSWORD_DEFAULT);
 
                 $stmt = $pdo->prepare('
-                    INSERT INTO users (name, email, password_hash)
+                    INSERT INTO users (username, email, password_hash)
                     VALUES (?, ?, ?)
                 ');
                 $stmt->execute([$name, $email, $hash]);
