@@ -18,7 +18,7 @@ function loadAllShips(scene) {
 
         if (!otherShips[ship.id]) {
           const sprite = scene.add.sprite(x, y, 'ship');
-          sprite.setScale(0.14);
+          sprite.setScale(0.045);
           sprite.setTint(0xff4444);
 
           const label = scene.add.text(x, y - 45, ship.username, {

@@ -17,6 +17,14 @@ function createStarfield(scene) {
 
     star.setAlpha(Phaser.Math.FloatBetween(0.2, 0.6));
     starsFar.push(star);
+
+    // Lassú forgás hozzáadása
+    scene.tweens.add({
+      targets: star,
+      angle: 360,
+      duration: 3000, // 5 perc egy teljes kör
+      repeat: -1
+    });
   }
 
   for (let i = 0; i < STAR_COUNTS.mid; i++) {
@@ -29,6 +37,14 @@ function createStarfield(scene) {
 
     star.setAlpha(Phaser.Math.FloatBetween(0.5, 1));
     starsMid.push(star);
+
+    // Közepes sebességű forgás
+    scene.tweens.add({
+      targets: star,
+      angle: 360,
+      duration: 1800, // 3 perc egy teljes kör
+      repeat: -1
+    });
   }
 
   for (let i = 0; i < STAR_COUNTS.near; i++) {
@@ -41,6 +57,14 @@ function createStarfield(scene) {
 
     star.setAlpha(Phaser.Math.FloatBetween(0.7, 1));
     starsNear.push(star);
+
+    // Gyors forgás hozzáadása
+    scene.tweens.add({
+      targets: star,
+      angle: 360,
+      duration: 900, // 1.5 perc egy teljes kör
+      repeat: -1
+    });
 
     scene.tweens.add({
       targets: star,

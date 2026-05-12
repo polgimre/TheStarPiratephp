@@ -36,8 +36,11 @@ if (!isset($_SESSION['user_id'])) {
 <script src="js/stars.js"></script>
 <script src="js/planets.js"></script>
 <script src="js/multiplayer.js"></script>
+<script src="js/ships.js"></script>
 <script src="js/player.js"></script>
 <script src="js/ui.js"></script>
+<script src="js/sectors.js"></script>
+<script src="js/loading.js"></script>
 <script src="js/game.js"></script>
 
 </body>

@@ -1,3 +1,4 @@
+let loadingScreen = null;
 const config = {
   type: Phaser.AUTO,
 
@@ -19,8 +20,11 @@ let hudText = null;
 
 function preload() {
 
-  // hajó
-  this.load.image('ship', '/imgs/ship.png');
+  // játékos hajó
+  preloadShips(this);
+
+  // napok
+  preloadStars(this);
 
   // bolygók
   preloadPlanets(this);
@@ -28,44 +32,49 @@ function preload() {
 
 function create() {
 
-  // háttér
+  loadingScreen = createLoadingScreen(this);
+
+  // háttér / csillagmező
   createStarfield(this);
 
-  // teszt bolygók
-  createTestPlanets(this);
+  // sector rendszer
+  createSectors(this);
 
-  // kamera határ
+  // világméret
   this.cameras.main.setBounds(
     0,
     0,
     WORLD_WIDTH,
     WORLD_HEIGHT
   );
-
+  createNpcTraffic(this);
   // HUD
   hudText = createHUD(this);
 
   // célpont marker
   createTargetMarker(this);
 
-  // játékos hajó
+  // saját hajó
   loadPlayerShip(this, hudText);
 
   // input kezelés
   setupPlayerInput(this, hudText);
 
-  // multiplayer sync
+  // multiplayer szinkron
   startMultiplayerSync(this);
 
-  // induló üzenet
+  // üdvözlő üzenet
   showNotification(this, 'Welcome to The Starpirate');
 }
 
 function update(time, delta) {
-
-  // csillag animáció
+  updateNpcShips(delta);
+  // háttér animáció
   animateStars(delta);
 
-  // játékos hajó update
+  // játékos hajó frissítés
   updatePlayerShip(delta, hudText);
 }
+setTimeout(() => {
+  destroyLoadingScreen(loadingScreen);
+}, 3000);

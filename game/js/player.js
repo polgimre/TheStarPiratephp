@@ -23,10 +23,10 @@ function loadPlayerShip(scene, infoText) {
       playerShip = scene.add.sprite(
         Number(shipData.x),
         Number(shipData.y),
-        'ship'
+        'ship_player'
       );
 
-      playerShip.setScale(0.14);
+      playerShip.setScale(0.045);
 
       scene.tweens.add({
         targets: playerShip,
@@ -34,8 +34,8 @@ function loadPlayerShip(scene, infoText) {
           from: -6,
           to: 19
         },
-        scaleX: 0.145,
-        scaleY: 0.145,
+        scaleX: 0.045,
+        scaleY: 0.045,
         duration: 7000,
         yoyo: true,
         repeat: -1,
